@@ -1,0 +1,142 @@
+[
+  {
+    "id": "atencion",
+    "termino": "Mecanismo de atención (Attention)",
+    "area": "Arquitecturas y LLMs",
+    "definicion": "Sistema que permite a cada palabra de una frase decidir a qué otras palabras prestarles más importancia antes de interpretar el contexto o predecir la siguiente.",
+    "guiaSlug": "arquitecturas-llm"
+  },
+  {
+    "id": "backpropagation",
+    "termino": "Backpropagation",
+    "area": "Deep Learning",
+    "definicion": "Truco matemático para repartir la culpa del error hacia atrás: usa la regla de la cadena para saber cuánto debe cambiar cada peso de la red en una sola pasada.",
+    "guiaSlug": "deep-learning"
+  },
+  {
+    "id": "bm25",
+    "termino": "BM25",
+    "area": "Arquitecturas y LLMs",
+    "definicion": "Buscador clásico basado en palabras exactas (como un buscador tradicional muy afinado). Es rapidísimo y sirve como referencia obligatoria frente a buscadores vectoriales en RAG.",
+    "guiaSlug": "arquitecturas-llm"
+  },
+  {
+    "id": "conexion-residual",
+    "termino": "Conexión residual (Skip connection)",
+    "area": "Deep Learning",
+    "definicion": "Un atajo que suma la entrada original directamente a la salida de una capa (y = x + F(x)). Evita que la señal del error se pierda al atravesar redes muy profundas.",
+    "guiaSlug": "deep-learning"
+  },
+  {
+    "id": "cuantizacion",
+    "termino": "Cuantización",
+    "area": "Arquitecturas y LLMs",
+    "definicion": "Redondear los números internos de un modelo (por ejemplo de 16 bits a 8 o 4 bits) para que ocupe mucha menos memoria RAM y corra más rápido en un ordenador normal.",
+    "guiaSlug": "arquitecturas-llm"
+  },
+  {
+    "id": "embedding",
+    "termino": "Embedding (y espacio latente)",
+    "area": "Matemáticas",
+    "definicion": "Una lista de números que representa el significado de una palabra, frase o imagen. El «espacio latente» es el mapa imaginario donde viven esas listas: las cosas parecidas caen cerca.",
+    "guiaSlug": "matematicas"
+  },
+  {
+    "id": "entropia",
+    "termino": "Entropía",
+    "area": "Física e IA",
+    "definicion": "Medida numérica de cuánta incertidumbre o sorpresa hay en una distribución de probabilidades. Si el modelo duda entre muchas palabras posibles, la entropía es alta; si está seguro, es baja.",
+    "guiaSlug": "fisica-y-etica"
+  },
+  {
+    "id": "funcion-de-activacion",
+    "termino": "Función de activación (ReLU, GELU)",
+    "area": "Deep Learning",
+    "definicion": "Pequeño filtro no lineal que se aplica tras cada capa (por ejemplo, ReLU convierte los negativos en 0). Sin ella, apilar cien capas equivaldría matemáticamente a una sola línea recta.",
+    "guiaSlug": "deep-learning"
+  },
+  {
+    "id": "funcion-de-perdida",
+    "termino": "Función de pérdida (Loss)",
+    "area": "Matemáticas",
+    "definicion": "Una nota que mide cuánto se ha equivocado el modelo. Cuanto más alta es la pérdida, peor lo está haciendo; entrenar consiste en hacer ese número lo más pequeño posible.",
+    "guiaSlug": "matematicas"
+  },
+  {
+    "id": "gradiente",
+    "termino": "Gradiente",
+    "area": "Matemáticas",
+    "definicion": "Una brújula matemática que indica hacia dónde sube más empinada la montaña del error. Como queremos bajar el error, siempre caminamos en dirección contraria al gradiente.",
+    "guiaSlug": "matematicas"
+  },
+  {
+    "id": "latencia-p99",
+    "termino": "Latencia p99",
+    "area": "Evaluación",
+    "definicion": "El tiempo por debajo del cual responden el 99 % de las consultas. Sirve para ver los peores casos reales que la media suele esconder.",
+    "guiaSlug": "arquitecturas-llm"
+  },
+  {
+    "id": "producto-escalar",
+    "termino": "Producto escalar (Dot product)",
+    "area": "Matemáticas",
+    "definicion": "Operación muy simple: tomas dos listas de números del mismo tamaño, multiplicas posición a posición y sumas todo. Devuelve un solo número que mide cuánto se alinean.",
+    "guiaSlug": "matematicas"
+  },
+  {
+    "id": "rag",
+    "termino": "RAG (Retrieval-Augmented Generation)",
+    "area": "Arquitecturas y LLMs",
+    "definicion": "Técnica donde antes de responder, la IA busca documentos relevantes en tu base de datos y los lee como chuleta para contestar con datos reales y actualizados.",
+    "guiaSlug": "arquitecturas-llm"
+  },
+  {
+    "id": "red-de-tensores",
+    "termino": "Red de tensores (Tensor Network)",
+    "area": "Física e IA",
+    "definicion": "Forma de trocear una tabla gigante de números en piezas pequeñas conectadas. Nació en física cuántica y hoy se investiga para comprimir modelos de IA.",
+    "guiaSlug": "fisica-y-etica"
+  },
+  {
+    "id": "regla-de-la-cadena",
+    "termino": "Regla de la cadena",
+    "area": "Deep Learning",
+    "definicion": "Regla básica de cálculo para engranajes encadenados: si mover A mueve B el doble, y mover B mueve C el triple, entonces mover A mueve C seis veces (2 × 3 = 6).",
+    "guiaSlug": "deep-learning"
+  },
+  {
+    "id": "similitud-coseno",
+    "termino": "Similitud coseno",
+    "area": "Matemáticas",
+    "definicion": "Medida entre -1 y +1 que compara solo la dirección de dos vectores (ignorando su tamaño). +1 significa idéntica dirección, 0 que no tienen relación y -1 que son opuestos.",
+    "guiaSlug": "matematicas"
+  },
+  {
+    "id": "softmax",
+    "termino": "Softmax",
+    "area": "Arquitecturas y LLMs",
+    "definicion": "Convierte una lista de puntuaciones cualquiera en probabilidades limpias entre 0 y 1 que suman exactamente 100 %.",
+    "guiaSlug": "arquitecturas-llm"
+  },
+  {
+    "id": "tasa-de-aprendizaje",
+    "termino": "Tasa de aprendizaje (Learning rate, η)",
+    "area": "Matemáticas",
+    "definicion": "El tamaño del paso que da el modelo al corregir sus errores. Si es demasiado grande salta y no acierta; si es demasiado pequeña tarda una eternidad en aprender.",
+    "guiaSlug": "matematicas"
+  },
+  {
+    "id": "token",
+    "termino": "Token",
+    "area": "Arquitecturas y LLMs",
+    "definicion": "Pieza mínima de texto que lee un modelo de lenguaje: puede ser una palabra entera, un trozo de palabra o un signo de puntuación. En español, 100 tokens suelen ser unas 65-75 palabras.",
+    "guiaSlug": "arquitecturas-llm"
+  },
+  {
+    "id": "vector",
+    "termino": "Vector",
+    "area": "Matemáticas",
+    "definicion": "Simplemente una lista ordenada de números, como [9, 1] o [0.2, -0.5, 0.8]. En IA usamos vectores para traducir texto, imágenes o audio a números que el ordenador pueda comparar.",
+    "guiaSlug": "matematicas"
+  }
+]

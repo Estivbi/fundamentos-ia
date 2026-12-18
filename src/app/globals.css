@@ -1,0 +1,106 @@
+@import 'tailwindcss';
+@import 'katex/dist/katex.min.css';
+@plugin '@tailwindcss/typography';
+
+:root {
+  --fondo: #ffffff;
+  --superficie: #f8fafc;
+  --borde: #e2e8f0;
+  --texto: #1e293b;
+  --texto-suave: #64748b;
+  --acento: #2563eb;
+  --acento-suave: #eff6ff;
+  --codigo-fondo: #f1f5f9;
+}
+
+.dark {
+  --fondo: #0f1117;
+  --superficie: #161a23;
+  --borde: #262c3a;
+  --texto: #e5e7eb;
+  --texto-suave: #94a3b8;
+  --acento: #60a5fa;
+  --acento-suave: #1e293b;
+  --codigo-fondo: #1a1f2b;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--fondo);
+  color: var(--texto);
+  font-family:
+    ui-sans-serif,
+    system-ui,
+    -apple-system,
+    'Segoe UI',
+    Roboto,
+    sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+.wiki-prose {
+  --tw-prose-body: var(--texto);
+  --tw-prose-headings: var(--texto);
+  --tw-prose-links: var(--acento);
+  --tw-prose-bold: var(--texto);
+  --tw-prose-counters: var(--texto-suave);
+  --tw-prose-bullets: var(--texto-suave);
+  --tw-prose-hr: var(--borde);
+  --tw-prose-quotes: var(--texto);
+  --tw-prose-quote-borders: var(--acento);
+  --tw-prose-th-borders: var(--borde);
+  --tw-prose-td-borders: var(--borde);
+  --tw-prose-code: var(--texto);
+  --tw-prose-pre-bg: var(--codigo-fondo);
+  --tw-prose-pre-code: var(--texto);
+}
+
+.wiki-prose h2 {
+  scroll-margin-top: 5rem;
+  border-bottom: 1px solid var(--borde);
+  padding-bottom: 0.4rem;
+}
+
+.wiki-prose h3 {
+  scroll-margin-top: 5rem;
+}
+
+.wiki-prose pre {
+  border: 1px solid var(--borde);
+  border-radius: 0.5rem;
+}
+
+.wiki-prose code:not(pre code) {
+  background-color: var(--codigo-fondo);
+  padding: 0.15rem 0.35rem;
+  border-radius: 0.25rem;
+  font-weight: 500;
+}
+
+.wiki-prose code:not(pre code)::before,
+.wiki-prose code:not(pre code)::after {
+  content: none;
+}
+
+.katex-display {
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: 0.75rem 0;
+}
+
+.wiki-prose a.termino-glosario {
+  text-decoration-line: underline;
+  text-decoration-style: dotted;
+  text-underline-offset: 4px;
+  text-decoration-thickness: 1.5px;
+  cursor: help;
+  font-weight: 500;
+}
+
+.wiki-prose a.termino-glosario:hover {
+  background-color: var(--acento-suave);
+  border-radius: 0.25rem;
+}
