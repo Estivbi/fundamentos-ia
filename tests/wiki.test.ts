@@ -36,13 +36,13 @@ describe('Motor de Fundamentos de la IA', () => {
     expect(resultado.success).toBe(false);
   });
 
-  it('carga las 4 guías maestras, glosario, papers y experimentos sin errores', () => {
+  it('carga las guías, glosario, papers y experimentos sin errores', () => {
     const guias = todasLasGuias();
     const glosario = cargarGlosario();
     const papers = cargarPapers();
     const experimentos = todosLosExperimentos();
 
-    expect(guias).toHaveLength(4);
+    expect(guias.length).toBeGreaterThanOrEqual(4);
     expect(glosario.length).toBeGreaterThanOrEqual(8);
     expect(papers.length).toBeGreaterThanOrEqual(5);
     expect(experimentos.length).toBeGreaterThanOrEqual(1);

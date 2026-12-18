@@ -12,7 +12,7 @@ export const esquemaFuente = z.object({
 
 export const esquemaDocumento = z.object({
   titulo: z.string().min(3),
-  orden: z.number().int().min(1).default(99),
+  orden: z.number().int().min(0).default(99),
   nivel: z.union([z.literal(1), z.literal(2), z.literal(3)]),
   resumen: z.string().min(20).max(360),
   actualizado: z.string().regex(FECHA_ISO, 'Usa formato YYYY-MM-DD'),

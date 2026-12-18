@@ -1,3 +1,26 @@
+---
+titulo: "Lección 7 · Jobs programados, servidor MCP y trazas"
+orden: 7
+nivel: 3
+resumen: "Sustituir workers siempre encendidos por Cloud Run Jobs y Scheduler, exponer herramientas de solo lectura por MCP con autenticación y seguir cada petición con Cloud Trace."
+actualizado: "2026-12-18"
+prerrequisitos:
+  - arquitecturas-llm
+conceptosClave:
+  - Cloud Run Jobs y Scheduler
+  - Servidor MCP autenticado
+  - Fallo cerrado y validación de argumentos
+  - Trazas con Cloud Trace
+fuentes:
+  - titulo: "Model Context Protocol: especificación"
+    autores: "Model Context Protocol"
+    anio: 2025
+    url: "https://modelcontextprotocol.io"
+    tipo: web
+preguntasDebate:
+  - "¿Qué parte de este diseño cambiaría si el servicio tuviera 100 veces más tráfico?"
+---
+
 # Guía de aprendizaje · Ticket 19: Cloud Run Jobs, Servidor MCP autenticado y Cloud Trace
 
 Esta guía resume las piezas de producción del **Ticket 19 (`feat/gcp-jobs-mcp`)**: cómo pasar de tareas fijas en Redis/Celery a ejecuciones efímeras serverless, cómo exponer herramientas seguras con **MCP** y cómo ver todo trazado en **Cloud Trace**.
@@ -11,13 +34,13 @@ Esta guía resume las piezas de producción del **Ticket 19 (`feat/gcp-jobs-mcp`
 | `Celery` + `Redis` escuchando 24/7 (`workers/tasks.py`) | `workers/cloud_run_job.py` + **Cloud Scheduler** | Un contenedor de **Cloud Run Job** solo nace a la hora del cron (`0 7 * * *`), ejecuta la tarea en segundos y se destruye: **0 € el resto del día** y sin servidor Redis que vigilar. |
 | Crons sin auth o URLs abiertas | **Cloud Scheduler con OIDC** (`--oidc-service-account-email`) | Solo Google Cloud Scheduler actuando con la cuenta de servicio autorizada puede disparar el Job. |
 
-Además, [cloud_run_job.py](file:///Users/carolina/Proyectos/stibios-agents/workers/cloud_run_job.py) respeta el interruptor general (`AGENTS_PAUSED=true`) para pausar ejecuciones sin errores en producción.
+Además, `workers/cloud_run_job.py` respeta el interruptor general (`AGENTS_PAUSED=true`) para pausar ejecuciones sin errores en producción.
 
 ---
 
 ## 2. Servidor MCP autenticado en Cloud Run (`POST /mcp`)
 
-[mcp_server.py](file:///Users/carolina/Proyectos/stibios-agents/api/mcp_server.py) implementa **Model Context Protocol (JSON-RPC 2.0 sobre HTTP)** con 4 herramientas de **solo lectura**:
+`api/mcp_server.py` implementa **Model Context Protocol (JSON-RPC 2.0 sobre HTTP)** con 4 herramientas de **solo lectura**:
 
 - `oficina_resumen_sesiones`: sesiones recientes en la Oficina sin tokens, emails ni `owner_id`.
 - `oficina_estado_repos`: repositorios locales y PRs abiertas.
@@ -33,7 +56,7 @@ Además, [cloud_run_job.py](file:///Users/carolina/Proyectos/stibios-agents/work
 
 ## 3. Trazas en Cloud Trace (`core/tracing.py`)
 
-Siguiendo la misma filosofía que montamos en Vercel (`Ticket 14`), [tracing.py](file:///Users/carolina/Proyectos/stibios-agents/core/tracing.py) envuelve las llamadas MCP (`mcp.request`, `mcp.tools.call`) y los Jobs (`job.run`) con una **lista blanca estricta** (`ATRIBUTOS_PERMITIDOS_GCP`):
+Siguiendo la misma filosofía que montamos en Vercel (`Ticket 14`), `core/tracing.py` envuelve las llamadas MCP (`mcp.request`, `mcp.tools.call`) y los Jobs (`job.run`) con una **lista blanca estricta** (`ATRIBUTOS_PERMITIDOS_GCP`):
 
 - Nunca registra tokens, prompts, correos ni mensajes crudos de excepciones (`exception.type` solamente).
 - Si falla o faltan credenciales GCP en local, degrada de forma segura sin romper ninguna ruta.

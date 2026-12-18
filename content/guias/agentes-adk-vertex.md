@@ -1,3 +1,26 @@
+---
+titulo: "Lección 6 · Agentes con Google ADK y Vertex AI"
+orden: 6
+nivel: 3
+resumen: "Un asistente con Google ADK y Vertex AI: cuándo elegirlo frente a LangGraph, cómo repartir el trabajo entre lógica determinista y modelo y cómo evaluarlo sin gastar tokens."
+actualizado: "2026-12-18"
+prerrequisitos:
+  - arquitecturas-llm
+conceptosClave:
+  - Google ADK frente a LangGraph
+  - Herramientas tipadas
+  - Evaluación determinista
+  - Autenticación por IAM
+fuentes:
+  - titulo: "Agent Development Kit documentation"
+    autores: "Google"
+    anio: 2026
+    url: "https://google.github.io/adk-docs/"
+    tipo: web
+preguntasDebate:
+  - "¿Qué parte de este diseño cambiaría si el servicio tuviera 100 veces más tráfico?"
+---
+
 # Guía de aprendizaje · Ticket 18: Asistente Operativo con Google ADK y Vertex AI
 
 Esta guía acompaña al **Ticket 18 (`feat/gcp-adk-agent`)**, donde construimos el **Asistente Operativo de la Oficina (`night_briefing` v2)** usando **Google ADK (`google-adk`)** preparado para **Vertex AI**.
@@ -26,8 +49,8 @@ flowchart LR
   Agent --> T3["priorizar_pendientes()\n(reglas deterministas alta/media)"]
 ```
 
-- **80 % lógica determinista / 20 % LLM:** el escaneo de repositorios (`night_briefing`), el filtrado de campos sensibles de sesiones y las reglas de prioridad (`needs_input` y PRs abiertas = prioridad `alta`) viven en Python puro ([tools.py](file:///Users/carolina/Proyectos/stibios-agents/agents/adk_assistant/tools.py)), no en prompts improvisados.
-- **Evaluación reproducible a 0 € ([evals.py](file:///Users/carolina/Proyectos/stibios-agents/agents/adk_assistant/evals.py)):** comprobamos automáticamente estructura en 3 bloques, cobertura y **detección de fuga de secretos** (`ofc_`, `ghp_`, `Bearer`, `AIza`) sin gastar tokens en CI.
+- **80 % lógica determinista / 20 % LLM:** el escaneo de repositorios (`night_briefing`), el filtrado de campos sensibles de sesiones y las reglas de prioridad (`needs_input` y PRs abiertas = prioridad `alta`) viven en Python puro (`agents/adk_assistant/tools.py`), no en prompts improvisados.
+- **Evaluación reproducible a 0 € (`agents/adk_assistant/evals.py`):** comprobamos automáticamente estructura en 3 bloques, cobertura y **detección de fuga de secretos** (`ofc_`, `ghp_`, `Bearer`, `AIza`) sin gastar tokens en CI.
 
 ---
 

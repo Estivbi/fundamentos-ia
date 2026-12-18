@@ -1,3 +1,26 @@
+---
+titulo: "Lección 5 · Servir agentes en Google Cloud Run"
+orden: 5
+nivel: 3
+resumen: "Cómo desplegar un servicio de agentes en Cloud Run sin pagar 24/7: escala a cero, cuenta de servicio con permisos mínimos, secretos en Secret Manager y logs que la nube entiende."
+actualizado: "2026-12-18"
+prerrequisitos:
+  - arquitecturas-llm
+conceptosClave:
+  - Cloud Run y escala a cero
+  - IAM con permisos mínimos
+  - Secret Manager
+  - Logs estructurados
+fuentes:
+  - titulo: "Cloud Run documentation"
+    autores: "Google Cloud"
+    anio: 2026
+    url: "https://cloud.google.com/run/docs"
+    tipo: web
+preguntasDebate:
+  - "¿Qué parte de este diseño cambiaría si el servicio tuviera 100 veces más tráfico?"
+---
+
 # Guía de aprendizaje · Ticket 17: Base de Stibios en Google Cloud Run
 
 Esta guía acompaña al código del **Ticket 17 (`feat/gcp-cloud-run-base`)** para que entiendas **cada pieza de Google Cloud**, cuánto cuesta realmente y cómo defenderla en una entrevista de **AI Engineer / Arquitecto de IA agéntica**.
@@ -17,13 +40,13 @@ Esta guía acompaña al código del **Ticket 17 (`feat/gcp-cloud-run-base`)** pa
 
 ## 2. Qué cambiamos en el código del repo (y por qué)
 
-1. **Puerto dinámico `${PORT:-8080}` ([Dockerfile.cloudrun](file:///Users/carolina/Proyectos/stibios-agents/docker/Dockerfile.cloudrun)):**
+1. **Puerto dinámico `${PORT:-8080}` (`docker/Dockerfile.cloudrun`):**
    Cloud Run inyecta la variable `PORT=8080` al arrancar el contenedor y mata el servicio si sigue escuchando solo en el `8000`. Además el contenedor corre con un usuario sin privilegios (`USER stibios`).
-2. **Arranque sin claves fijas en Vertex AI ([config.py](file:///Users/carolina/Proyectos/stibios-agents/core/config.py)):**
+2. **Arranque sin claves fijas en Vertex AI (`core/config.py`):**
    Antes bastaba importar `core.config` para exigir `GOOGLE_API_KEY` y `TELEGRAM_BOT_TOKEN`. Con `GOOGLE_GENAI_USE_VERTEXAI=true`, en Cloud Run la autenticación contra Gemini ocurre vía **IAM**, sin necesidad de API key estática.
-3. **Sonda `/ready` y bloqueo de secretos débiles ([health.py](file:///Users/carolina/Proyectos/stibios-agents/api/routes/health.py)):**
+3. **Sonda `/ready` y bloqueo de secretos débiles (`api/routes/health.py`):**
    `/health` confirma que el proceso responde (`status`, `environment`, `runtime`), mientras `/ready` verifica que en producción `API_SECRET_KEY` tenga al menos 16 caracteres y no sea `"changeme"`, devolviendo `503` si algo falla sin filtrar el secreto.
-4. **CORS estricto ([main.py](file:///Users/carolina/Proyectos/stibios-agents/api/main.py)):**
+4. **CORS estricto (`api/main.py`):**
    Eliminamos `allow_origins=["*"]` y leemos `CORS_ALLOWED_ORIGINS` para permitir únicamente el dashboard de Stibios (y `localhost:3000` en desarrollo).
 
 ---

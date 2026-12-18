@@ -28,7 +28,7 @@ export default function PortadaWiki() {
         </p>
       </header>
 
-      {/* Índice principal de las 4 Guías Maestras */}
+      {/* Índice principal de las guías */}
       <section aria-labelledby="indice-guias" className="mt-8">
         <div className="flex items-center justify-between">
           <h2 id="indice-guias" className="text-lg font-semibold text-[var(--texto)]">

@@ -4,11 +4,11 @@ Enciclopedia técnica personal y abierta para estudiar Inteligencia Artificial d
 
 ## Estructura del contenido (sin cientos de archivos sueltos)
 
-- `content/guias/` — **4 Guías Maestras** vivas en Markdown con fórmulas matemáticas (KaTeX) y citas primarias obligatorias:
-  1. `matematicas.md`
-  2. `deep-learning.md`
-  3. `arquitecturas-llm.md`
-  4. `fisica-y-etica.md`
+- `content/guias/` — **Guías** vivas en Markdown con fórmulas (KaTeX) y fuentes primarias obligatorias, pensadas para llegar a AI Engineer:
+  0. `ruta-ai-engineer.md` — qué piden las ofertas, huecos y plan de 12 semanas (empieza aquí)
+  1. `matematicas.md`, 2. `deep-learning.md`, 3. `arquitecturas-llm.md` — base
+  4. `fisica-y-etica.md` — cultura general, opcional para el empleo
+  5. `cloud-run-gcp.md`, 6. `agentes-adk-vertex.md`, 7. `jobs-y-mcp.md` — construir y desplegar agentes
 - `content/glosario.json` — **1 único Glosario centralizado** con filtro instantáneo y enlaces directos a las guías.
 - `content/papers.json` — **Biblioteca de Papers** estructurada (pregunta, hallazgo, límites y enlace arXiv/DOI).
 - `content/experimentos/` — Protocolos y resultados reproducibles para portfolio e investigación.
