@@ -4,6 +4,7 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useEffect, useState, type ReactNode } from 'react';
 import {
+  ArrowUpRight,
   BookOpen,
   BookText,
   FileText,
@@ -18,6 +19,8 @@ import {
 import type { ItemBusqueda, ResumenDocumento } from '@/lib/wiki/esquema';
 import { BuscadorGlobal } from './BuscadorGlobal';
 
+const URL_STIBIOS = 'https://www.stibios.com';
+
 interface PropiedadesShell {
   guias: ResumenDocumento[];
   experimentos: ResumenDocumento[];
@@ -29,15 +32,13 @@ export function ShellWiki({ guias, experimentos, indiceBusqueda, children }: Pro
   const ruta = usePathname();
   const [menuAbierto, setMenuAbierto] = useState(false);
   const [buscadorAbierto, setBuscadorAbierto] = useState(false);
-  const [oscuro, setOscuro] = useState(false);
+  const [oscuro, setOscuro] = useState(true);
 
   useEffect(() => {
     const guardado = window.localStorage.getItem('tema-wiki');
-    const prefiereOscuro =
-      guardado === 'dark' ||
-      (!guardado && window.matchMedia('(prefers-color-scheme: dark)').matches);
-    document.documentElement.classList.toggle('dark', prefiereOscuro);
-    const frame = window.requestAnimationFrame(() => setOscuro(prefiereOscuro));
+    const esOscuro = guardado !== 'light';
+    document.documentElement.classList.toggle('dark', esOscuro);
+    const frame = window.requestAnimationFrame(() => setOscuro(esOscuro));
     return () => window.cancelAnimationFrame(frame);
   }, []);
 
@@ -144,12 +145,24 @@ export function ShellWiki({ guias, experimentos, indiceBusqueda, children }: Pro
           ))}
         </ul>
       </div>
+
+      <div className="border-t border-[var(--borde)] pt-4">
+        <a
+          href={URL_STIBIOS}
+          target="_blank"
+          rel="noreferrer"
+          className="flex items-center justify-between rounded-lg px-3 py-1.5 text-xs font-medium text-[var(--texto-suave)] transition-colors hover:bg-[var(--superficie)] hover:text-[var(--acento)]"
+        >
+          <span>stibios.com</span>
+          <ArrowUpRight className="h-3.5 w-3.5" />
+        </a>
+      </div>
     </nav>
   );
 
   return (
     <div className="min-h-screen bg-[var(--fondo)] text-[var(--texto)]">
-      {/* Barra superior fija */}
+      {/* Barra superior fija con identidad Stibios */}
       <header className="sticky top-0 z-30 flex h-14 items-center justify-between border-b border-[var(--borde)] bg-[var(--fondo)]/95 px-4 backdrop-blur-xs">
         <div className="flex items-center gap-3">
           <button
@@ -160,12 +173,24 @@ export function ShellWiki({ guias, experimentos, indiceBusqueda, children }: Pro
           >
             {menuAbierto ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
           </button>
-          <Link href="/" className="flex items-center gap-2 font-semibold tracking-tight">
-            <span className="inline-flex h-6 w-6 items-center justify-center rounded-md bg-[var(--acento)] text-xs font-bold text-white">
+          <Link href="/" className="flex items-center gap-2.5 font-semibold tracking-tight">
+            <span className="inline-flex h-6 w-6 items-center justify-center rounded-md bg-gradient-to-br from-[#00d1ff] to-[#ad00ff] font-mono text-[11px] font-bold text-[#030407]">
               IA
             </span>
             <span className="text-sm sm:text-base">Fundamentos de la IA</span>
           </Link>
+          <span aria-hidden="true" className="hidden text-xs text-[var(--borde)] sm:inline">
+            /
+          </span>
+          <a
+            href={URL_STIBIOS}
+            target="_blank"
+            rel="noreferrer"
+            className="hidden items-center gap-1 text-xs font-medium text-[var(--texto-suave)] transition-colors hover:text-[var(--acento)] sm:inline-flex"
+          >
+            <span>stibios.com</span>
+            <ArrowUpRight className="h-3 w-3" />
+          </a>
         </div>
 
         <div className="flex items-center gap-2">
@@ -185,7 +210,7 @@ export function ShellWiki({ guias, experimentos, indiceBusqueda, children }: Pro
             type="button"
             onClick={alternarTema}
             aria-label={oscuro ? 'Cambiar a modo claro' : 'Cambiar a modo oscuro'}
-            className="rounded-lg border border-[var(--borde)] bg-[var(--superficie)] p-2 text-[var(--texto-suave)] transition-colors hover:text-[var(--texto)]"
+            className="rounded-lg border border-[var(--borde)] bg-[var(--superficie)] p-2 text-[var(--texto-suave)] transition-colors hover:border-[var(--acento)] hover:text-[var(--texto)]"
           >
             {oscuro ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}
           </button>
@@ -201,7 +226,7 @@ export function ShellWiki({ guias, experimentos, indiceBusqueda, children }: Pro
         {/* Cajón móvil */}
         {menuAbierto && (
           <div
-            className="fixed inset-0 top-14 z-40 bg-black/40 lg:hidden"
+            className="fixed inset-0 top-14 z-40 bg-black/50 lg:hidden"
             onClick={() => setMenuAbierto(false)}
           >
             <aside
@@ -213,8 +238,53 @@ export function ShellWiki({ guias, experimentos, indiceBusqueda, children }: Pro
           </div>
         )}
 
-        {/* Contenido principal */}
-        <main className="min-w-0 flex-1 px-5 py-8 sm:px-8 lg:px-12">{children}</main>
+        {/* Contenido principal + pie de ecosistema Stibios */}
+        <div className="flex min-w-0 flex-1 flex-col">
+          <main className="flex-1 px-5 py-8 sm:px-8 lg:px-12">{children}</main>
+          <footer className="mt-8 border-t border-[var(--borde)] px-5 py-6 text-xs text-[var(--texto-suave)] sm:px-8 lg:px-12">
+            <div className="mx-auto flex max-w-5xl flex-wrap items-center justify-between gap-3">
+              <p>
+                <span className="font-medium text-[var(--texto)]">Fundamentos de la IA</span> ·
+                Cuaderno abierto de estudio e investigación de{' '}
+                <a
+                  href={URL_STIBIOS}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="text-[var(--acento)] hover:underline"
+                >
+                  Stibios
+                </a>
+                .
+              </p>
+              <div className="flex items-center gap-4">
+                <a
+                  href={`${URL_STIBIOS}/proyectos/`}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="hover:text-[var(--acento)]"
+                >
+                  Proyectos
+                </a>
+                <a
+                  href={`${URL_STIBIOS}/sobre-mi/`}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="hover:text-[var(--acento)]"
+                >
+                  Sobre mí
+                </a>
+                <a
+                  href={`${URL_STIBIOS}/contacto/`}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="hover:text-[var(--acento)]"
+                >
+                  Contacto
+                </a>
+              </div>
+            </div>
+          </footer>
+        </div>
       </div>
 
       <BuscadorGlobal

@@ -2,26 +2,30 @@
 @import 'katex/dist/katex.min.css';
 @plugin '@tailwindcss/typography';
 
+/* Modo claro (lectura diurna) */
 :root {
   --fondo: #ffffff;
   --superficie: #f8fafc;
   --borde: #e2e8f0;
-  --texto: #1e293b;
-  --texto-suave: #64748b;
-  --acento: #2563eb;
-  --acento-suave: #eff6ff;
+  --texto: #0f172a;
+  --texto-suave: #475569;
+  --acento: #0284c7;
+  --acento-secundario: #7e22ce;
+  --acento-suave: #e0f2fe;
   --codigo-fondo: #f1f5f9;
 }
 
+/* Modo Deep Dark de Stibios (por defecto) */
 .dark {
-  --fondo: #0f1117;
-  --superficie: #161a23;
-  --borde: #262c3a;
-  --texto: #e5e7eb;
+  --fondo: #030407;
+  --superficie: #0b0e14;
+  --borde: #1c2333;
+  --texto: #eef2f8;
   --texto-suave: #94a3b8;
-  --acento: #60a5fa;
-  --acento-suave: #1e293b;
-  --codigo-fondo: #1a1f2b;
+  --acento: #00d1ff;
+  --acento-secundario: #ad00ff;
+  --acento-suave: rgba(0, 209, 255, 0.12);
+  --codigo-fondo: #0d111a;
 }
 
 html {
@@ -32,6 +36,7 @@ body {
   background-color: var(--fondo);
   color: var(--texto);
   font-family:
+    var(--font-inter),
     ui-sans-serif,
     system-ui,
     -apple-system,
@@ -39,6 +44,14 @@ body {
     Roboto,
     sans-serif;
   -webkit-font-smoothing: antialiased;
+}
+
+code,
+pre,
+kbd,
+.font-mono {
+  font-family:
+    var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 }
 
 .wiki-prose {
