@@ -1,5 +1,5 @@
 ---
-titulo: "Lección 1 · Matemáticas para IA (desde cero)"
+titulo: "Matemáticas para IA (desde cero)"
 orden: 1
 nivel: 1
 resumen: "Empieza sin saber nada de notación matemática: entiende con ejemplos cotidianos qué es un vector, cómo compara textos una IA y cómo aprende bajando una montaña de error. Pasa el ratón por las palabras subrayadas para ver su definición al instante."

@@ -31,7 +31,7 @@ export function VistaDocumento({ documento, prerrequisitos, glosario }: Propieda
             Portada
           </Link>
           <span aria-hidden="true">/</span>
-          <span>{esExperimento ? 'Mis Experimentos' : 'Guías maestras'}</span>
+          <span>{esExperimento ? 'Benchmarks' : `Capítulo ${documento.orden}`}</span>
         </nav>
 
         <header className="border-b border-[var(--borde)] pb-6">

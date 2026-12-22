@@ -78,7 +78,7 @@ export function ShellWiki({ guias, experimentos, indiceBusqueda, children }: Pro
 
       <div>
         <p className="mb-2 px-3 text-[11px] font-semibold tracking-wider text-[var(--texto-suave)] uppercase">
-          Guías maestras
+          Capítulos
         </p>
         <ul className="space-y-1">
           {guias.map((g) => (
@@ -128,7 +128,7 @@ export function ShellWiki({ guias, experimentos, indiceBusqueda, children }: Pro
 
       <div>
         <p className="mb-2 px-3 text-[11px] font-semibold tracking-wider text-[var(--texto-suave)] uppercase">
-          Mis Experimentos
+          Benchmarks
         </p>
         <ul className="space-y-1">
           {experimentos.map((e) => (

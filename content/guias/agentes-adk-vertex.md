@@ -1,5 +1,5 @@
 ---
-titulo: "Lección 6 · Agentes con Google ADK y Vertex AI"
+titulo: "Agentes con Google ADK y Vertex AI"
 orden: 6
 nivel: 3
 resumen: "Un asistente con Google ADK y Vertex AI: cuándo elegirlo frente a LangGraph, cómo repartir el trabajo entre lógica determinista y modelo y cómo evaluarlo sin gastar tokens."

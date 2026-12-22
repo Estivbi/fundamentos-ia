@@ -60,9 +60,9 @@ describe('Motor de Fundamentos de la IA', () => {
     expect(res!.documento.toc.length).toBeGreaterThan(0);
 
     const indice = construirIndiceBusqueda();
-    expect(indice.some((i) => i.categoria === 'Guía')).toBe(true);
+    expect(indice.some((i) => i.categoria === 'Capítulo')).toBe(true);
     expect(indice.some((i) => i.categoria === 'Glosario')).toBe(true);
     expect(indice.some((i) => i.categoria === 'Paper')).toBe(true);
-    expect(indice.some((i) => i.categoria === 'Experimento')).toBe(true);
+    expect(indice.some((i) => i.categoria === 'Benchmark')).toBe(true);
   });
 });

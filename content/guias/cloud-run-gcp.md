@@ -1,5 +1,5 @@
 ---
-titulo: "Lección 5 · Servir agentes en Google Cloud Run"
+titulo: "Servir agentes en Google Cloud Run"
 orden: 5
 nivel: 3
 resumen: "Cómo desplegar un servicio de agentes en Cloud Run sin pagar 24/7: escala a cero, cuenta de servicio con permisos mínimos, secretos en Secret Manager y logs que la nube entiende."

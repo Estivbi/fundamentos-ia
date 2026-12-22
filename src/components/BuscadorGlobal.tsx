@@ -62,7 +62,7 @@ export function BuscadorGlobal({ items, abierto, alCerrar }: PropiedadesBuscador
             type="search"
             value={consulta}
             onChange={(e) => setConsulta(e.target.value)}
-            placeholder="Buscar guías, términos del glosario, papers o experimentos..."
+            placeholder="Buscar capítulos, términos del glosario, papers o benchmarks..."
             className="w-full bg-transparent text-sm text-[var(--texto)] outline-none placeholder:text-[var(--texto-suave)]"
           />
           <button

@@ -28,11 +28,11 @@ export default function PortadaWiki() {
         </p>
       </header>
 
-      {/* Índice principal de las guías */}
+      {/* Índice principal de capítulos */}
       <section aria-labelledby="indice-guias" className="mt-8">
         <div className="flex items-center justify-between">
           <h2 id="indice-guias" className="text-lg font-semibold text-[var(--texto)]">
-            Guías maestras
+            Capítulos
           </h2>
           <span className="text-xs text-[var(--texto-suave)] tabular-nums">
             {guias.length} capítulos vivos
@@ -103,9 +103,9 @@ export default function PortadaWiki() {
               className="rounded-xl border border-[var(--borde)] bg-[var(--superficie)] p-5 transition-colors hover:border-[var(--acento)]"
             >
               <FlaskConical className="h-5 w-5 text-[var(--acento)]" />
-              <h3 className="mt-3 text-sm font-semibold text-[var(--texto)]">Mis Experimentos</h3>
+              <h3 className="mt-3 text-sm font-semibold text-[var(--texto)]">Benchmarks</h3>
               <p className="mt-1 text-xs leading-relaxed text-[var(--texto-suave)]">
-                {experimentos.length} protocolo reproducible listo para benchmarks y publicación.
+                {experimentos.length} protocolo reproducible de evaluación y latencia.
               </p>
             </Link>
           )}

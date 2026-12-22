@@ -131,7 +131,7 @@ export function construirIndiceBusqueda(): ItemBusqueda[] {
     id: `guia-${g.slug}`,
     titulo: g.titulo,
     subtitulo: g.resumen,
-    categoria: 'Guía',
+    categoria: 'Capítulo',
     href: `/guias/${g.slug}`,
   }));
 
@@ -139,7 +139,7 @@ export function construirIndiceBusqueda(): ItemBusqueda[] {
     id: `exp-${e.slug}`,
     titulo: e.titulo,
     subtitulo: e.resumen,
-    categoria: 'Experimento',
+    categoria: 'Benchmark',
     href: `/experimentos/${e.slug}`,
   }));
 

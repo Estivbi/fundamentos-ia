@@ -79,6 +79,6 @@ export interface ItemBusqueda {
   id: string;
   titulo: string;
   subtitulo: string;
-  categoria: 'Guía' | 'Glosario' | 'Paper' | 'Experimento';
+  categoria: 'Capítulo' | 'Glosario' | 'Paper' | 'Benchmark';
   href: string;
 }

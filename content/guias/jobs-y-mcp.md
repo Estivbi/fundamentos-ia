@@ -1,5 +1,5 @@
 ---
-titulo: "Lección 7 · Jobs programados, servidor MCP y trazas"
+titulo: "Jobs programados, servidor MCP y trazas"
 orden: 7
 nivel: 3
 resumen: "Sustituir workers siempre encendidos por Cloud Run Jobs y Scheduler, exponer herramientas de solo lectura por MCP con autenticación y seguir cada petición con Cloud Trace."

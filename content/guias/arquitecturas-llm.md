@@ -1,5 +1,5 @@
 ---
-titulo: "Lección 3 · Arquitecturas y LLMs (cómo piensa un Transformer)"
+titulo: "Arquitecturas y LLMs (cómo piensa un Transformer)"
 orden: 3
 nivel: 3
 resumen: "Desmonta un modelo de lenguaje pieza a pieza: qué es un token, cómo funciona la atención (Q, K, V) con una analogía cotidiana, por qué existe RAG y qué logra la cuantización en local."

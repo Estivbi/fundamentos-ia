@@ -1,5 +1,5 @@
 ---
-titulo: "Lección 2 · Deep Learning desde cero"
+titulo: "Deep Learning desde cero"
 orden: 2
 nivel: 2
 resumen: "Entiende sin magia cómo aprende una red neuronal: qué hace una neurona artificial con números reales, cómo reparte la culpa del error hacia atrás (backpropagation) y por qué PyTorch solo automatiza diez líneas de Python."

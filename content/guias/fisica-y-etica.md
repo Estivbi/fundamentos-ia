@@ -1,5 +1,5 @@
 ---
-titulo: "Lección 4 · Física, Cuántica e IA (información y ética)"
+titulo: "Física, Cuántica e IA (información y ética)"
 orden: 4
 nivel: 2
 resumen: "Por qué la física teórica, la mecánica cuántica y el aprendizaje profundo hablan el mismo idioma matemático, qué son las redes de tensores y por qué la ética es parte inseparable de la ingeniería de IA."
