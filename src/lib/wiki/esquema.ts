@@ -30,23 +30,9 @@ export const esquemaTerminoGlosario = z.object({
   guiaSlug: z.string().min(2),
 });
 
-export const esquemaPaper = z.object({
-  id: z.string().regex(/^[a-z0-9-]+$/),
-  titulo: z.string().min(3),
-  autores: z.string().min(2),
-  anio: z.number().int().min(1950).max(2100),
-  area: z.string().min(2),
-  estado: z.enum(['leido', 'en-lectura', 'pendiente']),
-  url: z.url(),
-  pregunta: z.string().min(10),
-  hallazgo: z.string().min(10),
-  limites: z.string().min(10),
-});
-
 export type Fuente = z.infer<typeof esquemaFuente>;
 export type FrontmatterDocumento = z.infer<typeof esquemaDocumento>;
 export type TerminoGlosario = z.infer<typeof esquemaTerminoGlosario>;
-export type PaperRegistrado = z.infer<typeof esquemaPaper>;
 
 export interface ElementoToc {
   id: string;
@@ -79,6 +65,6 @@ export interface ItemBusqueda {
   id: string;
   titulo: string;
   subtitulo: string;
-  categoria: 'Capítulo' | 'Glosario' | 'Paper' | 'Benchmark';
+  categoria: 'Capítulo' | 'Glosario' | 'Benchmark';
   href: string;
 }

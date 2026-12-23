@@ -4,12 +4,10 @@ import matter from 'gray-matter';
 import { z } from 'zod';
 import {
   esquemaDocumento,
-  esquemaPaper,
   esquemaTerminoGlosario,
   type DocumentoCompleto,
   type FrontmatterDocumento,
   type ItemBusqueda,
-  type PaperRegistrado,
   type ResumenDocumento,
   type TerminoGlosario,
 } from './esquema';
@@ -117,15 +115,6 @@ export function cargarGlosario(): TerminoGlosario[] {
     .sort((a, b) => a.termino.localeCompare(b.termino, 'es'));
 }
 
-export function cargarPapers(): PaperRegistrado[] {
-  const ruta = join(CARPETA_CONTENIDO, 'papers.json');
-  const crudo = JSON.parse(readFileSync(ruta, 'utf8')) as unknown;
-  return z
-    .array(esquemaPaper)
-    .parse(crudo)
-    .sort((a, b) => b.anio - a.anio || a.titulo.localeCompare(b.titulo));
-}
-
 export function construirIndiceBusqueda(): ItemBusqueda[] {
   const guias = todasLasGuias().map<ItemBusqueda>((g) => ({
     id: `guia-${g.slug}`,
@@ -151,13 +140,5 @@ export function construirIndiceBusqueda(): ItemBusqueda[] {
     href: `/glosario#${t.id}`,
   }));
 
-  const papers = cargarPapers().map<ItemBusqueda>((p) => ({
-    id: `paper-${p.id}`,
-    titulo: `${p.titulo} (${p.anio})`,
-    subtitulo: `${p.autores} · ${p.hallazgo}`,
-    categoria: 'Paper',
-    href: `/papers#${p.id}`,
-  }));
-
-  return [...guias, ...experimentos, ...glosario, ...papers];
+  return [...guias, ...experimentos, ...glosario];
 }

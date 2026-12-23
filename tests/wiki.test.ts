@@ -3,7 +3,6 @@ import { esquemaDocumento } from '@/lib/wiki/esquema';
 import { extraerToc, slugificar } from '@/lib/wiki/markdown';
 import {
   cargarGlosario,
-  cargarPapers,
   construirIndiceBusqueda,
   obtenerDocumento,
   todasLasGuias,
@@ -36,15 +35,13 @@ describe('Motor de Fundamentos de la IA', () => {
     expect(resultado.success).toBe(false);
   });
 
-  it('carga las guías, glosario, papers y experimentos sin errores', () => {
+  it('carga los capítulos, glosario y benchmarks sin errores', () => {
     const guias = todasLasGuias();
     const glosario = cargarGlosario();
-    const papers = cargarPapers();
     const experimentos = todosLosExperimentos();
 
-    expect(guias.length).toBeGreaterThanOrEqual(4);
-    expect(glosario.length).toBeGreaterThanOrEqual(8);
-    expect(papers.length).toBeGreaterThanOrEqual(5);
+    expect(guias.length).toBeGreaterThanOrEqual(8);
+    expect(glosario.length).toBeGreaterThanOrEqual(20);
     expect(experimentos.length).toBeGreaterThanOrEqual(1);
 
     const slugsGuias = new Set(guias.map((g) => g.slug));
@@ -62,7 +59,6 @@ describe('Motor de Fundamentos de la IA', () => {
     const indice = construirIndiceBusqueda();
     expect(indice.some((i) => i.categoria === 'Capítulo')).toBe(true);
     expect(indice.some((i) => i.categoria === 'Glosario')).toBe(true);
-    expect(indice.some((i) => i.categoria === 'Paper')).toBe(true);
     expect(indice.some((i) => i.categoria === 'Benchmark')).toBe(true);
   });
 });

@@ -1,16 +1,10 @@
 import Link from 'next/link';
 import { BookOpen, BookText, FileText, FlaskConical } from 'lucide-react';
-import {
-  cargarGlosario,
-  cargarPapers,
-  todasLasGuias,
-  todosLosExperimentos,
-} from '@/lib/wiki/repositorio';
+import { cargarGlosario, todasLasGuias, todosLosExperimentos } from '@/lib/wiki/repositorio';
 
 export default function PortadaWiki() {
   const guias = todasLasGuias();
   const glosario = cargarGlosario();
-  const papers = cargarPapers();
   const experimentos = todosLosExperimentos();
 
   return (
@@ -91,9 +85,9 @@ export default function PortadaWiki() {
             className="rounded-xl border border-[var(--borde)] bg-[var(--superficie)] p-5 transition-colors hover:border-[var(--acento)]"
           >
             <FileText className="h-5 w-5 text-[var(--acento)]" />
-            <h3 className="mt-3 text-sm font-semibold text-[var(--texto)]">Biblioteca de Papers</h3>
+            <h3 className="mt-3 text-sm font-semibold text-[var(--texto)]">Radar de Papers (HF)</h3>
             <p className="mt-1 text-xs leading-relaxed text-[var(--texto-suave)]">
-              {papers.length} artículos científicos con pregunta, hallazgo y límites documentados.
+              Papers de IA más votados del día en Hugging Face, actualizados automáticamente.
             </p>
           </Link>
 

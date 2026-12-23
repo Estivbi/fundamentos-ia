@@ -1,13 +1,16 @@
 import type { Metadata } from 'next';
 import { VistaPapers } from '@/components/VistaPapers';
-import { cargarPapers } from '@/lib/wiki/repositorio';
+import { obtenerRadarHuggingFace } from '@/lib/wiki/huggingface';
+
+export const revalidate = 86_400;
 
 export const metadata: Metadata = {
-  title: 'Biblioteca de Papers',
-  description: 'Registro crítico de literatura científica en IA con pregunta, hallazgo y límites.',
+  title: 'Radar de Papers (Hugging Face)',
+  description:
+    'Papers de IA más votados del día obtenidos automáticamente desde Hugging Face Daily Papers.',
 };
 
-export default function PaginaPapers() {
-  const papers = cargarPapers();
+export default async function PaginaPapers() {
+  const papers = await obtenerRadarHuggingFace();
   return <VistaPapers papers={papers} />;
 }

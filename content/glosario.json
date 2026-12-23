@@ -63,6 +63,13 @@
     "guiaSlug": "matematicas"
   },
   {
+    "id": "gguf",
+    "termino": "GGUF",
+    "area": "Hugging Face",
+    "definicion": "Formato binario compacto diseñado para ejecutar LLMs cuantizados en local (CPU o Apple Silicon) con herramientas como llama.cpp u Ollama.",
+    "guiaSlug": "huggingface-practico"
+  },
+  {
     "id": "gradiente",
     "termino": "Gradiente",
     "area": "Matemáticas",
@@ -75,6 +82,27 @@
     "area": "Evaluación",
     "definicion": "El tiempo por debajo del cual responden el 99 % de las consultas. Sirve para ver los peores casos reales que la media suele esconder.",
     "guiaSlug": "arquitecturas-llm"
+  },
+  {
+    "id": "lora",
+    "termino": "LoRA (Low-Rank Adaptation)",
+    "area": "Hugging Face",
+    "definicion": "Técnica de ajuste fino que congela el modelo base y entrena solo dos matrices muy pequeñas en paralelo (<1 % de los parámetros), ahorrando casi toda la memoria GPU.",
+    "guiaSlug": "huggingface-practico"
+  },
+  {
+    "id": "model-card",
+    "termino": "Model Card",
+    "area": "Hugging Face",
+    "definicion": "Ficha técnica obligatoria de un modelo abierto en Hugging Face: explica su licencia, tamaño, idiomas, datos de entrenamiento, benchmarks y límites conocidos.",
+    "guiaSlug": "huggingface-practico"
+  },
+  {
+    "id": "peft",
+    "termino": "PEFT (Parameter-Efficient Fine-Tuning)",
+    "area": "Hugging Face",
+    "definicion": "Librería y familia de técnicas (como LoRA o QLoRA) para adaptar modelos grandes entrenando solo una fracción diminuta de sus parámetros.",
+    "guiaSlug": "huggingface-practico"
   },
   {
     "id": "producto-escalar",
@@ -103,6 +131,13 @@
     "area": "Deep Learning",
     "definicion": "Regla básica de cálculo para engranajes encadenados: si mover A mueve B el doble, y mover B mueve C el triple, entonces mover A mueve C seis veces (2 × 3 = 6).",
     "guiaSlug": "deep-learning"
+  },
+  {
+    "id": "safetensors",
+    "termino": "Safetensors",
+    "area": "Hugging Face",
+    "definicion": "Formato seguro y rápido de Hugging Face para guardar los pesos de un modelo sin permitir ejecución de código malicioso (sustituye al antiguo formato pickle de PyTorch).",
+    "guiaSlug": "huggingface-practico"
   },
   {
     "id": "similitud-coseno",

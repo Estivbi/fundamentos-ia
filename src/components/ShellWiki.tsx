@@ -120,7 +120,7 @@ export function ShellWiki({ guias, experimentos, indiceBusqueda, children }: Pro
               className={enlaceClase(ruta === '/papers')}
             >
               <FileText className="h-4 w-4 shrink-0" />
-              <span>Biblioteca de Papers</span>
+              <span>Radar de Papers (HF)</span>
             </Link>
           </li>
         </ul>
